@@ -108,7 +108,6 @@
     transition: background 0.2s;
     font-size: 0.95rem;
     text-align: center;
-    cursor: pointer;
   }
   .btn:hover { background: #5a4bd1; }
   .btn-secondary {
@@ -220,8 +219,8 @@
           </div>
           <div class="version-details">APK • в репозитории GitHub</div>
         </div>
-        <!-- Теперь кнопка использует скрипт, а не просто ссылку -->
-        <a class="btn" href="javascript:void(0);" onclick="downloadApk()">Скачать</a>
+        <!-- ВОТ ОНА, ПРОСТАЯ ССЫЛКА НА ФАЙЛ РЯДОМ -->
+        <a class="btn" href="demoMisteriosBlock-1.7.apk" download>Скачать</a>
       </div>
 
       <!-- ВЕРСИЯ 1.6 -->
@@ -257,36 +256,5 @@
   </footer>
 
 </div>
-
-<!-- Этот скрипт заставляет файл скачиваться в фоне -->
-<script>
-async function downloadApk() {
-  const url = 'https://github.com/Tess1k-228/Misterios-Block-demo-version/raw/main/demoMisteriosBlock-1.7.apk';
-  try {
-    // Показываем, что идет загрузка (можно убрать)
-    const btn = event.target;
-    const oldText = btn.innerText;
-    btn.innerText = 'Загрузка...';
-    
-    const response = await fetch(url);
-    const blob = await response.blob();
-    const blobUrl = window.URL.createObjectURL(blob);
-    
-    const a = document.createElement('a');
-    a.href = blobUrl;
-    a.download = 'Misterios-Block-1.7.apk'; 
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    window.URL.revokeObjectURL(blobUrl);
-    
-    // Возвращаем текст кнопки обратно
-    btn.innerText = oldText;
-  } catch (error) {
-    alert('Ошибка при скачивании. Попробуйте еще раз.');
-    window.open(url, '_blank');
-  }
-}
-</script>
 </body>
 </html>
