@@ -24,7 +24,6 @@
   }
   .container { max-width: 800px; margin: 0 auto; }
 
-  /* Шапка магазина */
   header { text-align: center; padding: 2rem 0 2.5rem; }
   .store-badge {
     display: inline-block;
@@ -48,7 +47,6 @@
   }
   .subtitle { color: var(--muted); font-size: 1rem; }
 
-  /* Карточки */
   .card {
     background: var(--card);
     border-radius: 16px;
@@ -64,7 +62,6 @@
   .card p { color: var(--muted); margin-bottom: 0.5rem; }
   .card strong { color: var(--text); }
 
-  /* Карточка приложения */
   .app-header {
     display: flex;
     align-items: center;
@@ -99,7 +96,6 @@
   }
   .meta-pill.free { color: var(--accent2); border: 1px solid var(--accent2); background: transparent; }
 
-  /* Кнопки */
   .btn {
     display: inline-block;
     margin-top: 0.75rem;
@@ -120,7 +116,6 @@
   }
   .btn-secondary:hover { background: rgba(108, 92, 231, 0.15); }
 
-  /* Скриншоты */
   .screenshots { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-top: 0.75rem; }
   .screenshots img { width: 180px; border-radius: 12px; border: 1px solid var(--border); flex-shrink: 0; }
   .screenshot-placeholder {
@@ -138,7 +133,6 @@
     flex-shrink: 0;
   }
 
-  /* Список версий */
   .version-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem; }
   .version-item {
     display: flex;
@@ -166,7 +160,6 @@
   .badge-old { background: #3a3a4a; color: var(--muted); }
   .version-item .btn { margin-top: 0; padding: 0.5rem 1rem; font-size: 0.85rem; white-space: nowrap; }
 
-  /* Статус */
   .status-card { background: linear-gradient(135deg, #1a1a22, #2a2a3a); }
   .status-card p { color: var(--text); }
   .status-card strong { color: var(--accent2); }
@@ -184,7 +177,6 @@
     <p class="subtitle">Бесплатные приложения от независимого разработчика</p>
   </header>
 
-  <!-- Карточка приложения -->
   <div class="card">
     <div class="app-header">
       <div class="app-icon">🎮</div>
@@ -205,63 +197,45 @@
 
     <a class="btn" href="https://www.rustore.ru/catalog/app/com.htmltoapk.misteriosblock" target="_blank">Смотреть в RuStore →</a>
 
-    <!-- Скриншоты -->
     <h2 style="margin-top: 1.5rem;">📸 Скриншоты</h2>
     <div class="screenshots">
-      <!-- Замени плейсхолдеры на реальные картинки -->
       <div class="screenshot-placeholder">Здесь будет screen1.jpg</div>
       <div class="screenshot-placeholder">Здесь будет screen2.jpg</div>
       <div class="screenshot-placeholder">Здесь будет screen3.jpg</div>
     </div>
   </div>
 
-  <!-- Все версии -->
   <div class="card">
     <h2>📦 Все версии</h2>
     <p>Скачай любую версию приложения. Все файлы бесплатны.</p>
 
     <div class="version-list">
-      <!-- ВЕРСИЯ 1.0 — самая свежая -->
       <div class="version-item">
         <div class="version-info">
           <div class="version-name">
-            Версия 1.0
-            <span class="version-badge badge-latest">Последняя</span>
+            Версия 1.7
+            <span class="version-badge badge-latest">Новая</span>
           </div>
-          <div class="version-details">APK • добавлена 1 декабря 2026</div>
+          <div class="version-details">APK • в репозитории GitHub</div>
         </div>
-        <a class="btn" href="https://github.com/ТВОЙ_НИК/ИМЯ_РЕПО/raw/main/MisteriosBlock-v1.0.apk" download>Скачать</a>
+        <a class="btn" href="https://github.com/Tess1k-228/Misterios-Block-demo-version/raw/main/demoMisteriosBlock-1.7.apk" download>Скачать</a>
       </div>
 
-      <!-- ВЕРСИЯ 0.9 — старая -->
       <div class="version-item">
         <div class="version-info">
           <div class="version-name">
-            Версия 0.9
-            <span class="version-badge badge-old">Старая</span>
+            Версия 1.6
+            <span class="version-badge badge-latest">В RuStore</span>
           </div>
-          <div class="version-details">APK • добавлена 15 ноября 2026</div>
+          <div class="version-details">APK • опубликована в RuStore</div>
         </div>
-        <a class="btn btn-secondary" href="https://github.com/ТВОЙ_НИК/ИМЯ_РЕПО/raw/main/MisteriosBlock-v0.9.apk" download>Скачать</a>
-      </div>
-
-      <!-- ВЕРСИЯ 0.8 — старая -->
-      <div class="version-item">
-        <div class="version-info">
-          <div class="version-name">
-            Версия 0.8
-            <span class="version-badge badge-old">Старая</span>
-          </div>
-          <div class="version-details">APK • добавлена 1 ноября 2026</div>
-        </div>
-        <a class="btn btn-secondary" href="https://github.com/ТВОЙ_НИК/ИМЯ_РЕПО/raw/main/MisteriosBlock-v0.8.apk" download>Скачать</a>
+        <a class="btn btn-secondary" href="https://www.rustore.ru/catalog/app/com.htmltoapk.misteriosblock" target="_blank">Открыть в RuStore</a>
       </div>
     </div>
 
-    <p class="note">💡 Если файл большой (больше 25 МБ), загрузи его через GitHub Releases и вставь ссылку оттуда.</p>
+    <p class="note">💡 Версия 1.7 доступна в репозитории. Версия 1.6 — стабильная, опубликована в RuStore.</p>
   </div>
 
-  <!-- Статус -->
   <div class="card status-card">
     <h2>🚀 Статус</h2>
     <p>✅ Приложение в RuStore: <strong>одобрено и опубликовано</strong></p>
@@ -269,7 +243,6 @@
     <p>📅 Самозанятость: <strong>оформлю после 14 лет</strong></p>
   </div>
 
-  <!-- Контакты -->
   <div class="card">
     <h2>📬 Связаться</h2>
     <p>Email: <strong>evgenyi183381@gmail.com</strong></p>
