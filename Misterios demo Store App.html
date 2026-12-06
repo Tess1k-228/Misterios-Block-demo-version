@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misterios Store — Misterios Block</title>
+<style>
+  :root {
+    --bg: #0f0f13;
+    --card: #1a1a22;
+    --text: #e8e8f0;
+    --muted: #8a8a9a;
+    --accent: #6c5ce7;
+    --accent2: #00cec9;
+    --border: #2a2a35;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 2rem 1rem;
+  }
+  .container { max-width: 800px; margin: 0 auto; }
+
+  /* Шапка магазина */
+  header { text-align: center; padding: 2rem 0 2.5rem; }
+  .store-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+  }
+  h1 {
+    font-size: 2.2rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+  }
+  .subtitle { color: var(--muted); font-size: 1rem; }
+
+  /* Карточки */
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border);
+  }
+  .card h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+    color: var(--accent2);
+  }
+  .card p { color: var(--muted); margin-bottom: 0.5rem; }
+  .card strong { color: var(--text); }
+
+  /* Карточка приложения */
+  .app-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .app-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+  .app-title { font-size: 1.4rem; font-weight: 700; color: var(--text); }
+  .app-dev { color: var(--muted); font-size: 0.9rem; }
+  .app-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.75rem 0;
+  }
+  .meta-pill {
+    background: #2a2a3a;
+    color: var(--text);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+  }
+  .meta-pill.free { color: var(--accent2); border: 1px solid var(--accent2); background: transparent; }
+
+  /* Кнопки */
+  .btn {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.6rem 1.2rem;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background 0.2s;
+    font-size: 0.95rem;
+  }
+  .btn:hover { background: #5a4bd1; }
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+  }
+  .btn-secondary:hover { background: rgba(108, 92, 231, 0.15); }
+
+  /* Скриншоты */
+  .screenshots { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-top: 0.75rem; }
+  .screenshots img { width: 180px; border-radius: 12px; border: 1px solid var(--border); flex-shrink: 0; }
+  .screenshot-placeholder {
+    width: 180px;
+    height: 320px;
+    border-radius: 12px;
+    border: 1px dashed var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-align: center;
+    padding: 1rem;
+    flex-shrink: 0;
+  }
+
+  /* Список версий */
+  .version-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem; }
+  .version-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: #2a2a3a;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    border: 1px solid #3a3a4a;
+  }
+  .version-info { flex: 1; min-width: 0; }
+  .version-name { color: var(--text); font-weight: 600; }
+  .version-details { color: var(--muted); font-size: 0.82rem; margin-top: 0.15rem; }
+  .version-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    margin-left: 0.4rem;
+    vertical-align: middle;
+  }
+  .badge-latest { background: var(--accent2); color: #0f0f13; }
+  .badge-old { background: #3a3a4a; color: var(--muted); }
+  .version-item .btn { margin-top: 0; padding: 0.5rem 1rem; font-size: 0.85rem; white-space: nowrap; }
+
+  /* Статус */
+  .status-card { background: linear-gradient(135deg, #1a1a22, #2a2a3a); }
+  .status-card p { color: var(--text); }
+  .status-card strong { color: var(--accent2); }
+
+  footer { text-align: center; color: var(--muted); padding: 2rem 0; font-size: 0.85rem; }
+  .note { font-size: 0.8rem; color: var(--muted); margin-top: 0.75rem; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="store-badge">Misterios Store</div>
+    <h1>Магазин приложений</h1>
+    <p class="subtitle">Бесплатные приложения от независимого разработчика</p>
+  </header>
+
+  <!-- Карточка приложения -->
+  <div class="card">
+    <div class="app-header">
+      <div class="app-icon">🎮</div>
+      <div>
+        <div class="app-title">Misterios Block</div>
+        <div class="app-dev">Misterios Company • 2026</div>
+      </div>
+    </div>
+
+    <div class="app-meta">
+      <span class="meta-pill free">Бесплатно</span>
+      <span class="meta-pill">Android</span>
+      <span class="meta-pill">Антистресс</span>
+    </div>
+
+    <p><strong>Описание:</strong> простая антистресс-игра. Сначала делал её для себя, потом выложил в Кодик, послушал советы и доработал. Собрал APK через HTML to APK builder и опубликовал в RuStore — приложение одобрили.</p>
+    <p><strong>Что внутри:</strong> интерфейс, игровые механики и сборка — всё сделано вручную.</p>
+
+    <a class="btn" href="https://www.rustore.ru/catalog/app/com.htmltoapk.misteriosblock" target="_blank">Смотреть в RuStore →</a>
+
+    <!-- Скриншоты -->
+    <h2 style="margin-top: 1.5rem;">📸 Скриншоты</h2>
+    <div class="screenshots">
+      <!-- Замени плейсхолдеры на реальные картинки -->
+      <div class="screenshot-placeholder">Здесь будет screen1.jpg</div>
+      <div class="screenshot-placeholder">Здесь будет screen2.jpg</div>
+      <div class="screenshot-placeholder">Здесь будет screen3.jpg</div>
+    </div>
+  </div>
+
+  <!-- Все версии -->
+  <div class="card">
+    <h2>📦 Все версии</h2>
+    <p>Скачай любую версию приложения. Все файлы бесплатны.</p>
+
+    <div class="version-list">
+      <!-- ВЕРСИЯ 1.0 — самая свежая -->
+      <div class="version-item">
+        <div class="version-info">
+          <div class="version-name">
+            Версия 1.0
+            <span class="version-badge badge-latest">Последняя</span>
+          </div>
+          <div class="version-details">APK • добавлена 1 декабря 2026</div>
+        </div>
+        <a class="btn" href="https://github.com/ТВОЙ_НИК/ИМЯ_РЕПО/raw/main/MisteriosBlock-v1.0.apk" download>Скачать</a>
+      </div>
+
+      <!-- ВЕРСИЯ 0.9 — старая -->
+      <div class="version-item">
+        <div class="version-info">
+          <div class="version-name">
+            Версия 0.9
+            <span class="version-badge badge-old">Старая</span>
+          </div>
+          <div class="version-details">APK • добавлена 15 ноября 2026</div>
+        </div>
+        <a class="btn btn-secondary" href="https://github.com/ТВОЙ_НИК/ИМЯ_РЕПО/raw/main/MisteriosBlock-v0.9.apk" download>Скачать</a>
+      </div>
+
+      <!-- ВЕРСИЯ 0.8 — старая -->
+      <div class="version-item">
+        <div class="version-info">
+          <div class="version-name">
+            Версия 0.8
+            <span class="version-badge badge-old">Старая</span>
+          </div>
+          <div class="version-details">APK • добавлена 1 ноября 2026</div>
+        </div>
+        <a class="btn btn-secondary" href="https://github.com/ТВОЙ_НИК/ИМЯ_РЕПО/raw/main/MisteriosBlock-v0.8.apk" download>Скачать</a>
+      </div>
+    </div>
+
+    <p class="note">💡 Если файл большой (больше 25 МБ), загрузи его через GitHub Releases и вставь ссылку оттуда.</p>
+  </div>
+
+  <!-- Статус -->
+  <div class="card status-card">
+    <h2>🚀 Статус</h2>
+    <p>✅ Приложение в RuStore: <strong>одобрено и опубликовано</strong></p>
+    <p>🛠 Сейчас изучаю: <strong>основы JS и сборку ПК</strong></p>
+    <p>📅 Самозанятость: <strong>оформлю после 14 лет</strong></p>
+  </div>
+
+  <!-- Контакты -->
+  <div class="card">
+    <h2>📬 Связаться</h2>
+    <p>Email: <strong>evgenyi183381@gmail.com</strong></p>
+  </div>
+
+  <footer>
+    <p>© 2026 Misterios Company. Все приложения бесплатны.</p>
+  </footer>
+
+</div>
+</body>
+</html>
